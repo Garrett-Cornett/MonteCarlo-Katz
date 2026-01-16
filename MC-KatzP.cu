@@ -19,9 +19,9 @@ using namespace std;
 
 
 //-------------------------------------------------------------------------
-//MonteCarloRandomWalk: function used to determine stopping point of each
-//  random walk. Random walk length determined using geometric distribution
-//  with success ratio alpha
+//MonteCarloRandomWalk: function used to determine path of each random walk. 
+//  Random walk length determined using geometric distribution with success 
+//  ratio alpha
 //-------------------------------------------------------------------------
 //Parameters:
 //  rowIndex: array of integers corresponding to the number of non-zero
@@ -93,11 +93,10 @@ int main(int argc, char* argv[]){
     }
     string file_name = argv[1];
 
-    //-------------------------------------------------------------------------
+	//-------------------------------------------------------------------------
     //read graph from command line .txt file
-    //Note: graph is assumed to be preprocessed to contiguous node indexes and
-    //      has the number of nodes and edges at the top of the file, in
-    //      respective order
+    //Note: graph is assumed to be transposed and preprocessed by extracting the 
+    //      largest SCC and reindexing to contiguous node IDs 
     //-------------------------------------------------------------------------
     CSR csr(file_name);
 
