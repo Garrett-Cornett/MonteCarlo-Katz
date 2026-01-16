@@ -18,7 +18,7 @@ using namespace std;
     return EXIT_FAILURE;}} while(0)
 
 //-------------------------------------------------------------------------
-//MonteCarloRandomWalk: function used to determine stopping point of each
+//MonteCarloRandomWalk: function used to determine path of each
 //  random walk. Random walk length static, set by parameter
 //-------------------------------------------------------------------------
 //Parameters:
@@ -33,7 +33,7 @@ using namespace std;
 //  n:          number of nodes in graph
 //  k:          number of walks performed starting at each node
 //  walkLength: static length of random walks
-//  states:     array of Xoshiro prng states, 1 per walk
+//  seed:       seed for prng initialization
 //-------------------------------------------------------------------------
 //Return: no return value necessary, arrays passed by reference
 //-------------------------------------------------------------------------
@@ -90,9 +90,8 @@ int main(int argc, char* argv[]){
 
     //-------------------------------------------------------------------------
     //read graph from command line .txt file
-    //Note: graph is assumed to be preprocessed to contiguous node indexes and
-    //      has the number of nodes and edges at the top of the file, in
-    //      respective order
+    //Note: graph is assumed to be transposed and preprocessed by extracting the 
+    //      largest SCC and reindexing to contiguous node IDs 
     //-------------------------------------------------------------------------
     CSR csr(file_name);
 
